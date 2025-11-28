@@ -61,7 +61,7 @@ For real-time checking in your IDE, install these extensions/plugins:
 - **Black** - For format-on-save (VS Code users: install extension from ms-python)
 - **Pyright** (optional) - For real-time type checking
 
-Exact installation steps vary by IDE. See the main README for detailed PyCharm setup instructions.
+Exact installation steps vary by IDE.
 
 ## Project Tracking
 
