@@ -5,10 +5,17 @@
 - Once merged, Auto-sync to arpanauts via GitHub Action
 
 ## Before Submitting a PR
+Run all code quality checks locally:
 ```bash
-# Run tests
-uv run pytest -v
+# Check everything (ruff, black, pyright, pytests)
+./scripts/check.sh
+
+# Or auto-fix formatting/linting issues first
+./scripts/fix.sh
+./scripts/check.sh
 ```
+
+**Note:** CI runs these same checks automatically on every PR. All checks must pass before merging.
 
 ## Commit Messages
 We use [Conventional Commits](https://www.conventionalcommits.org/):
@@ -23,10 +30,14 @@ refactor: | Code restructuring (no behavior change) | refactor: extract validati
 chore: | Dependency updates, tooling | chore: update pandas to 2.2.0
 
 ## Code Style
+We use automated tools to maintain code quality:
+- **Black** - Code formatting
+- **Ruff** - Linting and import sorting  
+- **Pyright** - Type checking
+
+### Writing Code
 - Use type hints
-- Follow PEP 8
-- Add docstrings for public functions
-- Install `Black` ms-python formatter extension
+- Add docstrings for public functions and classes
 
 Example:
 ```python
@@ -43,6 +54,14 @@ def harmonize_phenotype(raw_data: pd.DataFrame, schema: str) -> pd.DataFrame:
     """
     ...
 ```
+
+### IDE Setup (Optional)
+For real-time checking in your IDE, install these extensions/plugins:
+- **Ruff** - For inline linting warnings
+- **Black** - For format-on-save (VS Code users: install extension from ms-python)
+- **Pyright** (optional) - For real-time type checking
+
+Exact installation steps vary by IDE. See the main README for detailed PyCharm setup instructions.
 
 ## Project Tracking
 
